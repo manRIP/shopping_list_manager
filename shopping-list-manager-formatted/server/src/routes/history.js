@@ -1,0 +1,1 @@
+import {Router} from 'express'; import auth from '../middleware/auth.js'; import History from '../models/History.js'; const r=Router();r.get('/',auth,async(req,res)=>{try{res.json(await History.find({user:req.user.id}).populate('list','name').sort({createdAt:-1}).limit(100))}catch(e){res.status(500).json({message:e.message})}});export default r;
